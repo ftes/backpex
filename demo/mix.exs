@@ -44,7 +44,7 @@ defmodule Demo.MixProject do
       {:ex_machina, "~> 2.3"},
       {:faker, "~> 1.2", hex: :fakerer},
       {:phoenix_test, "~> 0.14.0", only: :test, runtime: false},
-      {:phoenix_test_playwright, "~> 0.19.0", only: :test, runtime: false},
+      {:fluffy, "~> 0.9.1", only: :test},
       {:a11y_audit, "~> 0.6.0", only: :test},
       {:live_debugger, "~> 1.0", only: :dev},
       {:quokka, "~> 2.9", only: [:dev, :test], runtime: false},
@@ -69,7 +69,7 @@ defmodule Demo.MixProject do
       # application
       {:backpex, path: "../."},
       {:phoenix_ecto, "~> 4.0"},
-      {:igniter, "~> 0.8"},
+      {:igniter, "~> 0.9"},
       {:igniter_js, "~> 0.5"},
       {:ecto_sql, "~> 3.1"},
       {:postgrex, ">= 0.0.0"},

@@ -11,7 +11,7 @@ services:
     environment:
       STARTUP_COMMAND_1: mix do deps.get + ecto.create + ecto.migrate
       STARTUP_COMMAND_2: bun install --frozen-lockfile
-      STARTUP_COMMAND_3: bun x playwright install chromium --with-deps
+      STARTUP_COMMAND_3: MIX_ENV=test mix playwright.install chromium --with-deps
       STARTUP_COMMAND_4: mix assets.setup
       STARTUP_COMMAND_5: cd .. && mix deps.get && bun install --frozen-lockfile && cd demo
       SECRET_KEY_BASE: np5uHqUApBqAqesURR/sUlc0HJadx/4eBidnQ/w1bH/L1EiCdNlw1id9M/TrziRq
@@ -19,6 +19,8 @@ services:
     volumes:
       - .:/opt/app
       - playwright-cache:/root/.cache/ms-playwright
+      # Node.js and playwright-core, which playwright_ex downloads to run the Playwright driver
+      - playwright-driver-cache:/root/.cache/playwright
     ports:
       - ${APP_HOST_PORT:-0}:4000
       - ${LIVE_DEBUGGER_HOST_PORT:-0}:4007
@@ -26,7 +28,7 @@ services:
       postgres:
         condition: service_healthy
   postgres:
-    image: postgres:18.7@sha256:eb63372c1e05c755f55fa30cbd07aecc443676fc6c0fa90b9002d01537841e1a
+    image: postgres:18.7@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328
     environment:
       - POSTGRES_PASSWORD=postgres
     ports:
@@ -40,3 +42,5 @@ services:
 volumes:
   playwright-cache:
     name: backpex-playwright-cache
+  playwright-driver-cache:
+    name: backpex-playwright-driver-cache
